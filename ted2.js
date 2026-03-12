@@ -1,5 +1,3 @@
-const prompt = require('prompt-sync')();
-
 let maiorAltura = 0;
 let menorAltura = 0;
 let somaAlturaHomens = 0;

@@ -1,3 +1,5 @@
+const prompt = require('prompt-sync')();
+
 let maiorAltura = 0;
 let menorAltura = 0;
 let somaAlturaHomens = 0;
@@ -5,8 +7,24 @@ let contHomens = 0;
 let contMulheres = 0;
 
 for (let i = 1; i <= 15; i++) {
-    let altura = parseFloat(prompt(`Digite a altura da pessoa ${i} (ex: 1.75):`));
-    let genero = prompt(`Digite o gênero da pessoa ${i} (M para Masculino, F para Feminino):`).toUpperCase();
+    let altura;
+    while (true) {
+        let entrada = prompt(`Digite a altura da pessoa ${i}: `);
+        altura = parseFloat(entrada);
+        if (!isNaN(altura) && altura > 0) {
+            break;
+        }
+        console.log("Altura inválida! Por favor, digite um número válido.");
+    }
+
+    let genero;
+    while (true) {
+        genero = prompt(`Digite o gênero da pessoa ${i} (M para Masculino, F para Feminino): `).toUpperCase().trim();
+        if (genero === 'M' || genero === 'F') {
+            break;
+        }
+        console.log("Gênero inválido! Por favor, digite 'M' para Masculino ou 'F' para Feminino.");
+    }
 
     if (i === 1) {
         maiorAltura = altura;
